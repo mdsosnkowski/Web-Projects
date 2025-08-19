@@ -1,0 +1,40 @@
+# UNDERSTANDING PYTHON 'REQUESTS with HEADERS'
+#https://realpython.com/python-requests/
+import requests
+
+print('=======GET ALL HEADERS Keys:Vlaues =====')
+print('=======From "reqres.in/api"=============')
+# headers provide useful information: content type of the response  
+# payload and a time limit on how long to cache the response. 
+response = requests.get("https://reqres.in/api/users")
+print(response.headers)
+print()
+
+print('=======GET Selected HEADERS Values =====')
+print()
+# Parse - divide and find the valuse using the KEY
+response = requests.get("https://reqres.in/api/users")
+print('==Header parsed for Content ======')
+print(response.headers['Content-Type'])
+print()
+print('==Header parsed for the Date ===============')
+print(response.headers['Date'])
+print()
+print('==Header parsed for Cache max hold time ====')
+print(response.headers['Cache-Control'])
+print()
+print('==Header parsed for the Source Server =======')
+print(response.headers['Server'])
+print()
+print('=======GET Selected HEADERS Values=====')
+print('=======From "api.open-notify.org=======')
+response = requests.get("http://api.open-notify.org/astros.json")
+print('=======GET ALL HEADERS Keys:Vlaues =====')
+print(response.headers)
+print()
+print('==Header parsed for the Source Server =======')
+print(response.headers['Server'])
+print()
+print('==Header parsed for the Date ===============')
+print(response.headers['Date'])
+print()

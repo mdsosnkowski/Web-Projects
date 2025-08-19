@@ -1,0 +1,19 @@
+# JSON LOOP PARSE FROM API TEXT DATA
+import requests
+import json
+
+response = requests.get("http://api.open-notify.org/astros.json")
+
+response_dict = json.loads(response.text)
+
+print(response_dict["people"])
+
+for i in response_dict["people"][0: 100]:
+      for x in i.values():
+          print(x)
+  # HOW TO REMOVE THE 'CRAFT' ITEM ?      
+        
+ #
+#for x in thisdict.values():
+#  print(x)
+

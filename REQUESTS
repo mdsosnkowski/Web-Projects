@@ -1,0 +1,35 @@
+# UNDERSTANDING PYTHON 'REQUESTS'
+#https://realpython.com/python-requests/
+import requests
+
+print('============GET Basic ===========')
+# Simple call and print out of the response
+response = requests.get("https://reqres.in/api/users")
+print(response)
+print()
+
+print('============GET Raw byte Content ===========')
+#To see the response’s content in bytes, you use .content:
+response = requests.get("https://reqres.in/api/users")
+print(response.content)
+print()
+
+print('============GET String ===========')
+#  string using a character encoding such as UTF-8.
+response = requests.get("https://reqres.in/api/users")
+print(response.text)
+print()
+
+print('============GET JSON ===========')
+# To get a dictionary from serialized JSON content
+# and you can access values in the retuned data by key
+response = requests.get("https://reqres.in/api/users")
+print(response.json()) # SHOW EXAMPLES OF PARSING!!!!!!!!
+print()
+
+print('============GET HEADERS ===========')
+# headers provide useful information: content type of the response  
+# payload and a time limit on how long to cache the response. 
+response = requests.get("https://reqres.in/api/users")
+print(response.headers)
+print()

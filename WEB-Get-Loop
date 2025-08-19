@@ -1,0 +1,22 @@
+# WEB-Get-Loop
+import requests
+
+#List of URLs
+url = ("http://www.example.com", "https://www.cnn.com","http://www.google.com")
+print("Using Domain names for hosts")
+for i in url:
+  response = requests.get(i)
+  #print the HTTP response codes: 200 = connected
+  print(response)
+
+######
+# Same code but using IP addresses 
+# This would be done to test switches and routers
+# Do "nslookup" for the urls like "www.example.com"
+# > nslookup 'www.example.com' == 93.184.216.34
+######
+url = ("http://93.184.216.34", "http://151.101.49.67", "http://216.58.193.132")
+print("Using IP addresses for Hosts")
+for i in url:
+  response = requests.get(i)
+  print(response)

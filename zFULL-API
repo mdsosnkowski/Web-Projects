@@ -1,0 +1,39 @@
+import requests
+import json
+
+
+def jprint(obj):
+  text = json.dumps(obj, sort_keys=True, indent=4)
+  print(text)
+
+parameters = {
+  "lat": 37.198840,
+  "lon": -76.578320
+}
+param = parameters
+
+response = requests.get("http://api.open-notify.org/iss-pass.json", param)
+#print(response.text)
+#jprint(response.json())
+
+#extract the pass times from our JSON object: 
+pass_times = response.json()['response']
+jprint(pass_times)
+
+#use a loop to extract just the five risetime values: 
+risetimes = []
+
+for i in pass_times:
+  time = i['risetime']
+  risetimes.append(time)
+print(risetimes)
+
+#convert these into easier to understand times array times[]
+from datetime import datetime
+times = []
+
+for rt in risetimes:
+  time = datetime.fromtimestamp(rt)
+# append to arry "times[]"
+  times.append(time)
+  print(time)
